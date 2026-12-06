@@ -1,101 +1,98 @@
-Week 2: Car Racing
+# Week 2: Car Racing
 
-⸻
+## 1. Feature Implementation List
 
-1. Feature Implementation List
+--- 
 
-⸻
+### 1-1. Main Classes
 
-1-1. Main Classes
+- App.js: Main application class.
+- RacingCar.js: Manages individual car objects.
 
-* App.js: Main application class.
-* RacingCar.js: Manages individual car objects.
+### 1-2. Supporting Classes
 
-1-2. Supporting Classes
+- InputHandler.js: Handles input and output.
+- ErrorCode.js: Stores error messages.
+- RacingCarUtils.js: Utility class containing static methods required for the race.
+- ValidationUtils.js: Utility class for validating input values.
 
-* InputHandler.js: Handles input and output.
-* ErrorCode.js: Stores error messages.
-* RacingCarUtils.js: Utility class containing static methods required for the race.
-* ValidationUtils.js: Utility class for validating input values.
+---
 
-⸻
+## App.js
 
-App.js
+### 1. Receive User Input
 
-1. Receive User Input
+- m: Total number of race attempts.
+- players: Receives the names of n participating cars and stores them in an array.
 
-* m: Total number of race attempts.
-* players: Receives the names of n participating cars and stores them in an array.
+## 2. Calculate Race Results
 
-2. Calculate Race Results
+### 2-1. Create RacingCar objects using the names of the participants.
 
-2-1. Create RacingCar objects using the names of the participants.
+### 2-2. Repeat the race m times.
 
-2-2. Repeat the race m times.
+### 2-3. For each round:
 
-2-3. For each round:
+- Generate a random number for each car using Random.pickNumberInRange(0, 9).
+- Move each car forward based on the generated random number.
+- Print the results of the current round in the required format.
 
-* Generate a random number for each car using Random.pickNumberInRange(0, 9).
-* Move each car forward based on the generated random number.
-* Print the results of the current round in the required format.
+### 2-4. After all m rounds are completed, sort the cars in descending order based on their final distances.
 
-2-4. After all m rounds are completed, sort the cars in descending order based on their final distances.
-
-2-5. Determine the winners based on the sorted distances.
+### 2-5. Determine the winners based on the sorted distances.
 
 <br/>
 
-3. Display Results
+### 3. Display Results
 
-* Display the winner announcement in the required format, separating multiple winners with commas (,).
-
-<br/>
-
-⸻
-
-RacingCar.js
-
-1. Fields
-
-* name: Name of the car.
-* distState (race progress): Current distance traveled by the car, represented as a string of hyphens (-).
-
-2. Define Getters and Setters
-
-3. Methods
-
-* setName(name: string): Validates the car name and assigns it.
-* getDistance(): Returns the length of the current race progress string.
-* printDistance(): Prints the car’s name and current race progress.
-* goForward(randomNum: number): void: Validates the random number and moves the car forward accordingly.
-
-⸻
-
-RacingCarUtils.js
-
-1. Methods
-
-* findWinners(cars: RacingCar[]): RacingCar[]: Sorts the given car array in descending order by distance and returns an array of winners.
-* createCarListByPlayerList(players): Creates a list of RacingCar objects from the given player name array.
-* race(carList, tryNumber): Runs the race for the given car list over the specified number of attempts.
-
-⸻
+- Display the winner announcement in the required format, separating multiple winners with commas (,).
 
 <br/>
 
-3. Error Messages and Validation
+---
+
+## RacingCar.js
+
+### 1. Fields
+
+- name: Name of the car.
+- distState (race progress): Current distance traveled by the car, represented as a string of hyphens (-).
+
+### 2. Define Getters and Setters
+
+### 3. Methods
+
+- setName(name: string): Validates the car name and assigns it.
+- getDistance(): Returns the length of the current race progress string.
+- printDistance(): Prints the car’s name and current race progress.
+- goForward(randomNum: number): void: Validates the random number and moves the car forward accordingly.
+
+---
+## RacingCarUtils.js
+
+### 1. Methods
+
+- findWinners(cars: RacingCar[]): RacingCar[]: Sorts the given car array in descending order by distance and returns an array of winners.
+- createCarListByPlayerList(players): Creates a list of RacingCar objects from the given player name array.
+- race(carList, tryNumber): Runs the race for the given car list over the specified number of attempts.
+
+---
+
+<br/>
+
+## 3. Error Messages and Validation
 
 [Required by the Assignment]
 
-* Car names must not exceed 5 characters.
+- Car names must not exceed 5 characters.
 
 [Additional Validation]
 
-* Empty car names. e.g. pobi,,yj
-* Duplicate car names. e.g. pobi, yj, pobi
-* Empty input.
-* Race attempts must be greater than zero.
-* Non-numeric values entered for the number of race attempts.
+- Empty car names. e.g. pobi,,yj
+- Duplicate car names. e.g. pobi, yj, pobi
+- Empty input.
+- Race attempts must be greater than zero.
+- Non-numeric values entered for the number of race attempts.
 
 # 2주차 : 자동차 경주
 
